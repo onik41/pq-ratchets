@@ -1,0 +1,32 @@
+{
+  "attribution": {
+    "agent": {
+      "harness": "muse",
+      "model": "muse-spark"
+    },
+    "contributions": "Agent (muse-spark via muse harness) designed, implemented and differentially tested the Yul candidate locally in a sandbox; no external code copied.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x929B93FDCdB14601D17e6B4b3b4cC3B1986869f1"
+  },
+  "claim": "Artifact reaches 372,717 exec_gas on ethfalcon-core-evm (anvil measured in differential harness; reference 1,305,990), with 4,038-byte runtime under the 4,045-byte cap.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/onik-falconcore-run1.json",
+    "kind": "ratchet",
+    "ratchet": "ethfalcon-core-evm",
+    "reproduce": "Rebuild bytecode from artifact.source with pinned solc Yul settings in artifact.compiler (optimize=false, optimize_runs=1, via_ir=false, Prague) and run the evm-equivalence-v1 checker on the artifact."
+  },
+  "kind": "algorithm",
+  "limitations": "Equivalence covers success flag and exact success return data; revert payloads are not compared.",
+  "novelty": "Versus the supplied frontier (reference 1,305,990; credited best 398,271; step 13,000; needed <=385,271): packed 4-per-word NTT stages with lazy representatives, fused scalar segment, and norm scaling folded into final mulmod.",
+  "prior_art": [],
+  "problem": "pq-ratchets",
+  "provenance": {
+    "discovery_basis": "Derived from the baseline Reference.sol and target.json semantics only. No open-PR or credited-rung code or technique was consulted or copied; only supplied frontier/open-title claim levels were used.",
+    "mode": "discovery",
+    "sources": []
+  },
+  "research_direction": "Packed-lane EVM optimization of Falcon core verification",
+  "schema_version": 3,
+  "title": "Falcon core packed Yul at 372,717 exec_gas"
+}
